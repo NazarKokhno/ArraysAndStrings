@@ -67,6 +67,101 @@ namespace ArraysAndStrings
         }
         static void task1()
         {
+            Console.WriteLine("\n----------- Task 1 -----------\n");
+
+
+            const int SizeA = 5;
+            const int RowsB = 3;
+            const int ColsB = 4;
+
+            double[] arrA = new double[SizeA];
+            double[,] arrB = new double[RowsB,ColsB];
+
+            Console.WriteLine("Fill the array: ");
+            
+            for (int i = 0; i < SizeA;i++)
+            {
+                Console.Write($"[{i}]: ");
+                double value = double.Parse(Console.ReadLine() ?? "0.0");
+                arrA[i] = value;
+            }
+
+            Random random = new Random();
+
+            for (int i = 0;i < RowsB;i++)
+            {
+                for (int j = 0; j < ColsB;j++)
+                {
+                    arrB[i, j] = random.NextDouble() * 9.0 + 1.0;
+                }  
+            }
+
+            Console.WriteLine("User`s array: ");
+
+            for (int i = 0; i < SizeA; i++)
+            {
+                Console.Write(arrA[i] + " ");
+               
+            }
+
+
+            Console.WriteLine("\nMatrix: ");
+
+            for (int i = 0; i < RowsB; i++)
+            {
+                for (int j = 0; j < ColsB; j++)
+                {
+                    Console.Write($"{arrB[i, j],10:F2}");
+                }
+                Console.WriteLine();
+            }
+
+            double globalMax = arrA.Max();
+            double globalMin = arrA.Min();
+            
+            double totalSum = arrA.Sum();
+            double sumEven = 0;
+            double sumOdd = 0;
+
+
+            double totalProduct = 1;
+
+            for (int i = 0; i < SizeA; i++)
+            {
+                totalProduct *= arrA[i];
+                if (arrA[i] % 2 == 0)
+                    sumEven += arrA[i];
+            }
+
+
+            for (int i = 0; i < RowsB; i++)
+            {
+                for (int j = 0; j < ColsB; j++)
+                {
+                    if(arrB [i, j] > globalMax)
+                        globalMax = arrB [i, j];
+
+                    if (arrB[i, j] < globalMin)
+                        globalMin = arrB[i, j];
+
+                    totalSum += arrB [i, j];
+                    totalProduct *= arrB[i,j];
+
+                    if (j % 2 == 0)
+                        sumOdd += arrB[i, j];
+
+                }
+               
+            }
+
+            Console.WriteLine($"\nGeneral maximum number: {globalMax:F2}");
+            Console.WriteLine($"General minimum number: {globalMin:F2}");
+            Console.WriteLine($"Total sum: {totalSum:F2}");
+            Console.WriteLine($"Total product: {totalProduct,10:F2}");
+            Console.WriteLine($"Sum of even numbers in user's array: {sumEven:F2}");
+            Console.WriteLine($"Sum of odd numbers in matrix: {sumOdd:F2}");
+
+            Console.WriteLine("\n------------------------------\n");
 
         }
 
