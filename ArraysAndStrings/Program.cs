@@ -27,31 +27,31 @@ namespace ArraysAndStrings
                 switch (choice)
                 {
                     case 1:
-                        task1();
+                        Task1();
                         break;
                     case 2:
-                        task2();
+                        Task2();
                         break;
                     case 3:
-                        task3();
+                        Task3();
                         break;
                     case 4:
-                        task4();
+                        Task4();
                         break;
                     case 5:
-                        task5();
+                        Task5();
                         break;
                     case 6:
-                        task6();
+                        Task6();
                         break;
                     case 7:
-                        task7();
+                        Task7();
                         break;
                     case 8:
-                        task8();
+                        Task8();
                         break;
                     case 9:
-                        task9();
+                        Task9();
                         break;
                     case 0:
                         Console.WriteLine("Bye!");
@@ -65,7 +65,7 @@ namespace ArraysAndStrings
             } while (choice != 0);
 
         }
-        static void task1()
+        static void Task1()
         {
             Console.WriteLine("\n----------- Task 1 -----------\n");
 
@@ -77,8 +77,8 @@ namespace ArraysAndStrings
             double[] arrA = new double[SizeA];
             double[,] arrB = new double[RowsB,ColsB];
 
-            Console.WriteLine("Fill the array: ");
-            
+            Console.WriteLine("Enter the array values:");
+
             for (int i = 0; i < SizeA;i++)
             {
                 Console.Write($"[{i}]: ");
@@ -96,7 +96,7 @@ namespace ArraysAndStrings
                 }  
             }
 
-            Console.WriteLine("User`s array: ");
+            Console.WriteLine("Your array:");
 
             for (int i = 0; i < SizeA; i++)
             {
@@ -154,53 +154,340 @@ namespace ArraysAndStrings
                
             }
 
-            Console.WriteLine($"\nGeneral maximum number: {globalMax:F2}");
-            Console.WriteLine($"General minimum number: {globalMin:F2}");
+            Console.WriteLine($"\nOverall maximum value: {globalMax:F2}");
+            Console.WriteLine($"Overall minimum value: {globalMin:F2}");
             Console.WriteLine($"Total sum: {totalSum:F2}");
             Console.WriteLine($"Total product: {totalProduct,10:F2}");
             Console.WriteLine($"Sum of even numbers in user's array: {sumEven:F2}");
             Console.WriteLine($"Sum of odd numbers in matrix: {sumOdd:F2}");
 
             Console.WriteLine("\n------------------------------\n");
+        }
+
+        static void Task2()  
+        {
+            Console.WriteLine("\n----------- Task 2 -----------\n");
+
+
+            const int Rows = 5;
+            const int Cols = 5;
+
+            int[,] arr = new int[Rows,Cols];
+
+            Random random = new Random();
+
+            for (int i = 0; i < Rows; i++)
+            {
+                for(int j = 0;j < Cols; j++)
+                {
+                    arr[i,j] = random.Next(-100,101);
+                }
+            }
+
+
+            for (int i = 0; i < Rows; i++)
+            {
+                for (int j = 0; j < Cols; j++)
+                {
+                   Console.Write(arr[i, j] + " ");
+                }
+
+                Console.WriteLine();
+            }
+
+            int min = arr[0, 0];
+            int minIndexRow = 0;
+            int minIndexCol = 0;
+
+            int max = arr[0, 0];
+            int maxIndexRow = 0;
+            int maxIndexCol = 0;
+
+            for (int i = 0; i < Rows;i++)
+            {
+                for (int j = 0; j < Cols;j++)
+                {
+                    if (arr[i,j] < min )
+                    {
+                        min = arr[i,j];
+                        minIndexRow = i;
+                        minIndexCol = j;
+                    }
+
+                    if (arr[i, j] > max)
+                    {
+                        max = arr[i, j];
+                        maxIndexRow = i;
+                        maxIndexCol = j;
+                    }
+                }
+            }
+
+            int minIndex = minIndexRow * Cols + minIndexCol;
+            int maxIndex = maxIndexRow * Cols + maxIndexCol;
+
+            if (minIndex > maxIndex)
+            {
+                int temp = minIndex;
+                minIndex = maxIndex;
+                maxIndex = temp;
+            }
+
+            int sum = 0;
+
+            for (int k = minIndex + 1; k < maxIndex; k++)
+            {
+                int row = k / Cols;
+                int col = k % Cols;
+
+                sum += arr[row, col];
+            }
+
+
+            Console.WriteLine($"\nSum of the elements between the minimum and maximum values: {sum}");
+
+            Console.WriteLine("\n------------------------------\n");
+
 
         }
 
-        static void task2()
+        static void Task3()
+        {
+            Console.WriteLine("\n----------- Task 3 -----------\n");
+
+            Console.Write("Enter text: ");
+            string text = Console.ReadLine() ?? "";
+            int shift;
+
+            while (true)
+            {
+                Console.Write("Enter a shift (1-26): ");
+                shift = int.Parse(Console.ReadLine() ?? "0");
+
+                if (shift <= 0)
+                {
+                    Console.WriteLine("Invalid input! Shift must be greater than zero.");
+                }
+                else if (shift > 26)
+                {
+                    Console.WriteLine("Invalid input! Shift must be between 1 and 26.");
+                }
+
+                else
+                {
+                    break;
+                }
+            }
+
+            char[] chars = text.ToCharArray();
+
+            for (int i = 0; i < text.Length; i++)
+            {
+                int num = (int)chars[i];
+
+                if (num >= 'A' && num <= 'Z')
+                {
+                    num -= 'A';
+                    num = (num + shift) % 26;
+                    num += 'A';
+
+                    chars[i] = (char)num;
+                }
+                
+                else if (num >= 'a' && num <= 'z')
+                {
+                    num -= 'a';
+                    num = (num + shift) % 26;
+                    num += 'a';
+
+                    chars[i] = (char)num;
+                }
+            }
+
+            string result = new string(chars);
+            
+            Console.WriteLine($"Encrypted text: {result}");
+
+            for (int i = 0; i < text.Length; i++)
+            {
+                int num = (int)chars[i];
+
+                if (num >= 'A' && num <= 'Z')
+                {
+                    num -= 'A';
+                    num = (num - shift + 26) % 26;
+                    num += 'A';
+
+                    chars[i] = (char)num;
+                }
+
+                else if (num >= 'a' && num <= 'z')
+                {
+                    num -= 'a';
+                    num = (num - shift + 26) % 26;
+                    num += 'a';
+
+                    chars[i] = (char)num;
+                }
+            }
+             
+            string result2 = new string(chars);
+
+            Console.WriteLine($"Decrypted text: {result2}");
+
+
+            Console.WriteLine("\n------------------------------\n");
+        }
+
+        static void Task4()
+        {
+            void showMatrix(int Rows,int Cols, int[,] arr1,int[,] arr2)
+            {
+                Console.WriteLine("Matrix 1:");
+
+                for (int i = 0; i < Rows; i++)
+                {
+                    for (int j = 0; j < Cols; j++)
+                    {
+                        Console.Write(arr1[i, j] + " ");
+                    }
+                    Console.WriteLine();
+                }
+
+                Console.WriteLine("\nMatrix 2:");
+
+                for (int i = 0; i < Rows; i++)
+                {
+                    for (int j = 0; j < Cols; j++)
+                    {
+                        Console.Write(arr2[i, j] + " ");
+                    }
+                    Console.WriteLine();
+                }
+            }
+            
+            Console.WriteLine("\n----------- Task 4 -----------\n");
+
+            const int Rows = 3;
+            const int Cols = 3;
+
+            int[,] arr1 = new int[Rows, Cols];
+            int[,] arr2 = new int[Rows, Cols];
+            int[,] arr3 = new int[Rows, Cols];
+
+            Random random = new Random();
+
+           for (int i = 0; i < Rows;i++)
+            {
+                for (int j = 0; j < Cols;j++ )
+                {
+                    arr1[i, j] = random.Next(1, 11);
+                    arr2[i, j] = random.Next(1, 11);
+                }
+            }
+
+            showMatrix(Rows, Cols, arr1, arr2);
+
+            Console.WriteLine("\n1. Multiply a matrix by a number");
+            Console.WriteLine("2. Add matrices");
+            Console.WriteLine("3. Multiply matrices");
+            Console.Write("Your choice: ");
+            int choice = int.Parse(Console.ReadLine() ?? "0");
+
+            switch (choice)
+            {
+                case 1:
+
+                    Console.Write("Enter a number: ");
+                    int n = int.Parse(Console.ReadLine() ?? "0");
+
+
+                    for (int i = 0; i < Rows; i++)
+                    {
+                        for (int j = 0; j < Cols; j++)
+                        {
+                            arr1[i, j] *= n;
+                            arr2[i, j] *= n;
+                        }
+                    }
+                    Console.WriteLine("\nAfter multiplication: \n");
+
+                    showMatrix(Rows, Cols, arr1, arr2);
+                    break;
+                case 2:
+                   
+                        for (int i = 0; i < Rows; i++)
+                        {
+                            for (int j = 0; j < Cols; j++)
+                            {
+                                arr3[i, j] = arr1[i, j] + arr2[i, j];
+                            }
+                        }
+
+                    Console.WriteLine("\nResult of Matrix 1 + Matrix 2:");
+
+                    for (int i = 0; i < Rows; i++)
+                    {
+                        for (int j = 0; j < Cols; j++)
+                        {
+                            Console.Write(arr3[i, j] + " ");
+                        }
+
+                        Console.WriteLine();
+                    }
+
+                    break;
+                case 3:
+                    for (int i = 0; i < Rows; i++)
+                    {
+                        for (int j = 0; j < Cols; j++)
+                        {
+                            arr3[i, j] = arr1[i, j] * arr2[i, j];
+                        }
+                    }
+
+                    Console.WriteLine("\nResult of Matrix 1 * Matrix 2:");
+
+                    for (int i = 0; i < Rows; i++)
+                    {
+                        for (int j = 0; j < Cols; j++)
+                        {
+                            Console.Write(arr3[i, j] + " ");
+                        }
+
+                        Console.WriteLine();
+                    }
+                    break;
+                
+                default:
+                    Console.WriteLine("Invalid choice.");
+                    break;
+            }
+
+            Console.WriteLine("\n------------------------------\n");
+        }
+
+        static void Task5()
         {
 
         }
 
-        static void task3()
+        static void Task6()
         {
 
         }
 
-        static void task4()
+        static void Task7()
         {
 
         }
 
-        static void task5()
+        static void Task8()
         {
 
         }
 
-        static void task6()
-        {
-
-        }
-
-        static void task7()
-        {
-
-        }
-
-        static void task8()
-        {
-
-        }
-
-        static void task9()
+        static void Task9()
         {
 
         }
