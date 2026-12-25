@@ -1,5 +1,7 @@
 ﻿
 
+using static System.Runtime.InteropServices.JavaScript.JSType;
+
 namespace ArraysAndStrings
 {
     internal class Program
@@ -469,11 +471,144 @@ namespace ArraysAndStrings
 
         static void Task5()
         {
+            Console.WriteLine("\n----------- Task 5 -----------\n");
+
+            Console.Write("Enter a mathematical expression (only with - and + operators): ");
+            string expression = Console.ReadLine() ?? "";
+            char[] chars = expression.ToCharArray();
+            bool isCorrect = true;
+
+            for (int i = 0;i < chars.Length;i++)
+            {
+                if (!char.IsDigit(chars[i]) &&
+                    chars[i] != '+' &&
+                    chars[i] != '-' &&
+                    chars[i] != ' ')
+                {
+                    Console.WriteLine("Invalid mathematical expression.");
+                    isCorrect = false;
+                    break;
+                }
+            }
+            
+
+            if (isCorrect)
+            {
+
+                int result = 0;
+                int number = 0;
+                char? operation = null;
+
+                for (int i = 0; i < chars.Length;i++)
+                {
+                    if (char.IsDigit(chars[i]))
+                    {
+                        number = number * 10 + (chars[i] - '0');
+                    }
+                    else if (chars[i] == '+')
+                    {
+                        if (operation == null)
+                        {
+                            result = number;
+                            number = 0;
+                        }
+                        else if (operation == '+')
+                        {
+                            result += number;
+                            number = 0;
+                        }
+                        else if (operation == '-')
+                        {
+                            result -= number;
+                            number = 0;
+                        }
+                        operation = '+';
+                    }
+                    else if (chars[i] == '-')
+                    {
+                        if (operation == null)
+                        {
+                            result = number;
+                            number = 0;
+
+                        }
+                        else if (operation == '+')
+                        {
+                            result += number;
+                            number = 0;
+                        }
+                        else if (operation == '-')
+                        {
+                            result -= number;
+                            number = 0;
+                        }
+                        operation = '-';
+                    }
+                }
+
+                if (operation == '+')
+                {
+                    result += number;
+                }
+                else if (operation == '-')
+                {
+                    result -= number;
+                }
+                else
+                {
+                    result = number;
+                }
+
+                Console.WriteLine($"{expression} = {result}");
+
+                Console.WriteLine("\n------------------------------\n");
+            }
 
         }
 
         static void Task6()
         {
+            Console.WriteLine("\n----------- Task 6 -----------\n");
+            Console.Write("Enter text: ");
+            string text = Console.ReadLine() ?? "";
+
+            char[] chars = text.ToCharArray();
+
+            for (int i = 0; i < chars.Length; i++)
+            {
+                if (i == 0)
+                {
+                    if (char.IsWhiteSpace(chars[i]))
+                    { 
+                        while (i < chars.Length && char.IsWhiteSpace(chars[i]))
+                            i++;
+                        chars[i] = char.ToUpper(chars[i]);
+                    }
+                    else
+                        chars[i] = char.ToUpper(chars[i]);
+                }
+
+                    if ((chars[i] == '.' || chars[i] == '!' || chars[i] == '?') && (i + 1) < chars.Length)
+                    {
+                        if (char.IsWhiteSpace(chars[i + 1]))
+                        {
+                            while (i + 1 < chars.Length && char.IsWhiteSpace(chars[i + 1]))
+                                i++;
+                            
+                            chars[i + 1] = char.ToUpper(chars[i + 1]);
+                        }
+                        
+                        else
+                            chars[i + 1] = char.ToUpper(chars[i + 1]);
+                    }
+            }
+
+            string result = new string(chars);
+            
+            Console.WriteLine();
+            Console.WriteLine(result);
+
+            Console.WriteLine("\n------------------------------\n");
 
         }
 
