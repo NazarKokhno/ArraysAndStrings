@@ -13,7 +13,7 @@ namespace ArraysAndStrings
 
             do
             {
-                Console.WriteLine("1. Task 1");
+                Console.WriteLine("\n1. Task 1");
                 Console.WriteLine("2. Task 2");
                 Console.WriteLine("3. Task 3");
                 Console.WriteLine("4. Task 4");
@@ -602,7 +602,7 @@ namespace ArraysAndStrings
                             chars[i + 1] = char.ToUpper(chars[i + 1]);
                     }
             }
-
+                
             string result = new string(chars);
             
             Console.WriteLine();
@@ -614,7 +614,66 @@ namespace ArraysAndStrings
 
         static void Task7()
         {
+            Console.Write("Enter text: ");
+            string text = Console.ReadLine() ?? "";
+            Console.Write("Enter unacceptable word: ");
+            string unacceptableWord = Console.ReadLine() ?? "";
 
+            bool isFound = false;
+            char[] textChars = text.ToCharArray();
+
+            int replacementsCount = 0;
+
+           for (int i = 0; i < textChars.Length; i++)
+            {
+                int wordLength = 0;
+                int end = i;
+                isFound = false;
+
+                if (textChars[i] == unacceptableWord[0])
+                {
+
+                    while (end < textChars.Length && !char.IsWhiteSpace(textChars[end]))
+                    {
+                        end++;
+                        wordLength++;
+                    }
+                    
+                    if (wordLength == unacceptableWord.Length)
+                    {
+                        isFound = true;
+                        
+                        for (int j = i; j < end; j++)
+                        {
+                            if (textChars[j] != unacceptableWord[j - i])
+                            {
+                                isFound = false;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (isFound)
+                    {
+                        for (int j = i; j < end; j++)
+                        {
+                            textChars[j] = '*';
+                        }
+                        replacementsCount++;
+                    }
+                }
+            }
+
+            if (replacementsCount > 0)
+            {
+                string result = new string(textChars);
+                Console.WriteLine(result);
+                Console.WriteLine($"\nReplacement count: {replacementsCount}");
+            }
+            else
+            {
+                Console.WriteLine("The word was not found.");
+            }
         }
 
         static void Task8()
