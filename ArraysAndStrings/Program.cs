@@ -35,7 +35,7 @@ namespace ArraysAndStrings
                         Task2();
                         break;
                     case 3:
-                        Task3();
+                        Task3_8();
                         break;
                     case 4:
                         Task4();
@@ -50,7 +50,7 @@ namespace ArraysAndStrings
                         Task7();
                         break;
                     case 8:
-                        Task8();
+                        Task3_8();
                         break;
                     case 9:
                         Task9();
@@ -253,7 +253,7 @@ namespace ArraysAndStrings
 
         }
 
-        static void Task3()
+        static void Task3_8()
         {
             Console.WriteLine("\n----------- Task 3 -----------\n");
 
@@ -569,6 +569,7 @@ namespace ArraysAndStrings
         static void Task6()
         {
             Console.WriteLine("\n----------- Task 6 -----------\n");
+           
             Console.Write("Enter text: ");
             string text = Console.ReadLine() ?? "";
 
@@ -614,6 +615,8 @@ namespace ArraysAndStrings
 
         static void Task7()
         {
+            Console.WriteLine("\n----------- Task 7 -----------\n");
+
             Console.Write("Enter text: ");
             string text = Console.ReadLine() ?? "";
             Console.Write("Enter unacceptable word: ");
@@ -669,21 +672,55 @@ namespace ArraysAndStrings
                 string result = new string(textChars);
                 Console.WriteLine(result);
                 Console.WriteLine($"\nReplacement count: {replacementsCount}");
-            }
+            }  
             else
             {
                 Console.WriteLine("The word was not found.");
             }
-        }
 
-        static void Task8()
-        {
-
+            Console.WriteLine("\n------------------------------\n");
         }
 
         static void Task9()
         {
+            Console.WriteLine("\n----------- Task 9 -----------\n");
 
+            Console.Write("Enter the number of rows: ");
+            int rows = int.Parse(Console.ReadLine() ?? "0");
+
+            Console.Write("Enter the number of cols: ");
+            int cols = int.Parse(Console.ReadLine() ?? "0");
+
+
+            Console.Write("Enter a number to multiply: ");
+            int num = int.Parse(Console.ReadLine() ?? "0");
+
+            int[,] arr = new int[rows, cols];
+
+            Random random = new Random();
+
+            for (int i = 0; i < rows;i++)
+            {
+                for (int j = 0; j < cols;j++)
+                {
+                    arr[i, j] = random.Next(0, 101);
+                    arr[i, j] *= num;
+                }
+            }
+
+            Console.WriteLine("\nYour matrix: \n");
+
+            for (int i = 0; i < rows; i++)
+            {
+                for (int j = 0; j < cols; j++)
+                {
+                    Console.Write(arr[i, j] + " ");
+                }
+
+                Console.WriteLine();
+            }
+
+            Console.WriteLine("\n------------------------------\n");
         }
     }
 }
